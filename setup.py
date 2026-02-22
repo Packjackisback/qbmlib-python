@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setup(
     name="breadq",
-    version="0.1.0",
+    version="0.1.1",
     author="Jack",
     author_email="packjackisback@gmail.com",
     description="Multiplayer client for QBReader",

@@ -80,8 +80,15 @@ class QBReaderClient:
             print(f"[{self.user_id}] START ERROR -> {e}")
             raise
 
+    async def close(self):
+        self.running = False
 
- 
+        if self.ws:
+            try:
+                await self.ws.close()
+            except Exception:
+                pass
+
     async def _receiver_loop(self):
         try:
             async for message in self.ws:
