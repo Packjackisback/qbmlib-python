@@ -27,10 +27,6 @@ async def get_ids(room: str) -> list[str]:
 
     return ids
 
-import asyncio
-from breadq import QBReaderClient
-
-
 async def join_and_leave(room: str, user_id: str):
     client = QBReaderClient(
         room=room,
@@ -57,12 +53,25 @@ async def remove_players(room: str, player_ids: list[str]):
 
     await asyncio.gather(*tasks, return_exceptions=True)
 
+async def clear_room(room_name):
+    try:
+        ids = await asyncio.wait_for(get_ids(room_name), timeout=1.0)
+    except asyncio.TimeoutError:
+        print("Timeout while fetching player IDs")
+        ids = []
+
+    print(len(ids), "players in", room_name)
+
+    try:
+        await asyncio.wait_for(remove_players(room_name, ids), timeout=1.0)
+    except asyncio.TimeoutError:
+        print("Timeout while removing players")
+
+    print(len(ids), "players kicked from", room_name)
+
 async def main():
-    room_name = input("Input the room name to clear")
-    ids = await get_ids(room_name)
-    print(len(ids), " players in room")
-    await remove_players(room_name, ids)
-    print(len(ids), " players kicked")
+    name = input("Enter room name to clear: ")
+    await clear_room(name)
 
 if __name__ == "__main__":
     asyncio.run(main())

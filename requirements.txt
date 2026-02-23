@@ -2,3 +2,4 @@ websockets
 wheel
 setuptools
 twine
+aiohttp
